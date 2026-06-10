@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sub2API 可视化总览</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,.08);
+      --panel-2: rgba(255,255,255,.12);
+      --text: #eef4ff;
+      --muted: #a9b7d0;
+      --cyan: #34d3ff;
+      --blue: #6ea8ff;
+      --violet: #a78bfa;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #fb7185;
+      --line: rgba(255,255,255,.22);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(52,211,255,.25), transparent 34rem),
+        radial-gradient(circle at 80% 10%, rgba(167,139,250,.25), transparent 32rem),
+        linear-gradient(135deg, #07101f, var(--bg));
+      color: var(--text);
+    }
+    header {
+      padding: 48px 6vw 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid rgba(52,211,255,.35);
+      border-radius: 999px;
+      color: #d9f7ff;
+      background: rgba(52,211,255,.08);
+      font-size: 14px;
+    }
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(36px, 6vw, 76px);
+      line-height: .96;
+      letter-spacing: -0.05em;
+    }
+    .subtitle {
+      max-width: 980px;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.7;
+    }
+    main { padding: 32px 6vw 56px; }
+    .grid { display: grid; gap: 18px; }
+    .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 24px 0 36px; }
+    .card, .panel {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.28);
+      backdrop-filter: blur(16px);
+    }
+    .card { padding: 22px; min-height: 154px; }
+    .card strong { display: block; font-size: 32px; margin-bottom: 8px; }
+    .card span { color: var(--muted); line-height: 1.55; }
+    .panel { padding: 28px; margin-bottom: 24px; overflow: hidden; }
+    h2 { margin: 0 0 18px; font-size: 28px; letter-spacing: -0.02em; }
+    .architecture {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+      min-height: 520px;
+    }
+    .lane { display: grid; gap: 14px; align-content: center; }
+    .node {
+      position: relative;
+      padding: 16px 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 18px;
+      background: rgba(5, 12, 28, .58);
+    }
+    .node h3 { margin: 0 0 6px; font-size: 17px; }
+    .node p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .core {
+      border-radius: 28px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(52,211,255,.12), rgba(167,139,250,.13));
+      border: 1px solid rgba(255,255,255,.22);
+    }
+    .core-stack { display: grid; gap: 12px; }
+    .step { border-left: 4px solid var(--cyan); }
+    .step:nth-child(2) { border-left-color: var(--blue); }
+    .step:nth-child(3) { border-left-color: var(--violet); }
+    .step:nth-child(4) { border-left-color: var(--green); }
+    .step:nth-child(5) { border-left-color: var(--yellow); }
+    .arrow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .72;
+    }
+    .flow-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .flow-step {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+      min-height: 152px;
+    }
+    .num {
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #07101f;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .feature-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .feature { padding: 20px; border-radius: 22px; background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+    .feature h3 { margin: 0 0 10px; color: #d9f7ff; }
+    .feature ul { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.7; }
+    .risk { border-left: 5px solid var(--red); }
+    .source { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    a { color: #8be9ff; }
+    @media (max-width: 980px) {
+      .cards, .architecture, .flow-grid, .feature-map { grid-template-columns: 1fr; }
+      .architecture { min-height: auto; }
+      .arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">GitHub 调研对象 · Wei-Shaw/sub2api · 2026-06-10</div>
+    <h1>Sub2API<br />可视化总览</h1>
+    <p class="subtitle">一个把 Claude、OpenAI、Gemini、Antigravity 等订阅/账号统一接入的平台：对外发放平台 API Key，对内完成上游账号池调度、限流、并发控制、计费、支付和管理后台。</p>
+  </header>
+
+  <main>
+    <section class="grid cards" aria-label="核心指标">
+      <div class="card"><strong>统一入口</strong><span>将多个 AI 上游和原生工具接入收敛到同一个网关地址。</span></div>
+      <div class="card"><strong>账号池</strong><span>支持 OAuth 与 API Key 类型账号，按模型、负载、额度和会话调度。</span></div>
+      <div class="card"><strong>精细计费</strong><span>Token 级用量统计、倍率配置、余额扣费和支付充值闭环。</span></div>
+      <div class="card"><strong>可运营</strong><span>Vue 管理后台覆盖用户、账号、Key、用量、支付、公告和系统设置。</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>1. 总体架构</h2>
+      <div class="architecture">
+        <svg class="arrow" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="rgba(255,255,255,.56)" /></marker>
+          </defs>
+          <path d="M240 150 C360 150 360 120 480 120" stroke="rgba(52,211,255,.7)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+          <path d="M240 270 C360 270 360 260 480 260" stroke="rgba(52,211,255,.7)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+          <path d="M720 120 C835 120 850 100 960 100" stroke="rgba(167,139,250,.7)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+          <path d="M720 210 C835 210 850 210 960 210" stroke="rgba(167,139,250,.7)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+          <path d="M720 310 C835 310 850 320 960 320" stroke="rgba(167,139,250,.7)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+          <path d="M600 420 C600 470 760 470 840 430" stroke="rgba(251,191,36,.7)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+        </svg>
+        <div class="lane">
+          <div class="node"><h3>用户 / 团队</h3><p>用平台生成的 API Key 调用模型能力。</p></div>
+          <div class="node"><h3>CLI / IDE / Agent</h3><p>Claude Code、Codex、Gemini CLI、OpenAI 兼容客户端等。</p></div>
+          <div class="node"><h3>管理员</h3><p>通过 Web 控制台运营用户、账号、价格和支付。</p></div>
+        </div>
+        <div class="core">
+          <h3 style="margin:0 0 14px;font-size:22px;">Sub2API Go 后端</h3>
+          <div class="core-stack">
+            <div class="node step"><h3>鉴权</h3><p>校验用户、API Key、余额、权限和会话。</p></div>
+            <div class="node step"><h3>治理</h3><p>请求体限制、用户/账号并发、RPM/TPM 限流。</p></div>
+            <div class="node step"><h3>调度</h3><p>账号池选择、模型映射、粘性会话、失败回退。</p></div>
+            <div class="node step"><h3>转发</h3><p>适配 OpenAI、Claude、Gemini、Antigravity 等上游协议。</p></div>
+            <div class="node step"><h3>计费</h3><p>记录 Token、倍率、成本、余额流水和报表。</p></div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="node"><h3>Claude / Anthropic</h3><p>订阅账号或上游 API 能力。</p></div>
+          <div class="node"><h3>OpenAI 兼容端点</h3><p>Chat Completions、Responses、Embeddings、Images 等。</p></div>
+          <div class="node"><h3>Gemini / Antigravity</h3><p>含 CLI 会话、额度和模型映射适配。</p></div>
+          <div class="node"><h3>PostgreSQL + Redis + 支付</h3><p>持久化、缓存/队列、充值订单与回调。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. 一次请求怎么跑</h2>
+      <div class="grid flow-grid">
+        <div class="flow-step"><div class="num">1</div><strong>客户端请求</strong><p>携带平台 API Key，发送 OpenAI/Claude/Gemini 风格请求。</p></div>
+        <div class="flow-step"><div class="num">2</div><strong>鉴权校验</strong><p>确认 Key、用户状态、余额、权限、限流配置。</p></div>
+        <div class="flow-step"><div class="num">3</div><strong>账号筛选</strong><p>按模型、白名单、额度、并发、错误状态筛选账号。</p></div>
+        <div class="flow-step"><div class="num">4</div><strong>智能调度</strong><p>应用粘性会话、负载策略和失败回退，选中上游。</p></div>
+        <div class="flow-step"><div class="num">5</div><strong>转发响应</strong><p>转换或透传协议，支持流式与非流式结果。</p></div>
+        <div class="flow-step"><div class="num">6</div><strong>统计扣费</strong><p>写入 Token 用量、成本、余额和运营报表。</p></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. 功能地图</h2>
+      <div class="grid feature-map">
+        <div class="feature"><h3>网关与协议</h3><ul><li>统一 API 入口</li><li>OpenAI 兼容接口</li><li>Claude/Gemini/Antigravity 适配</li><li>流式响应与错误回退</li></ul></div>
+        <div class="feature"><h3>账号与资源池</h3><ul><li>OAuth / API Key 账号</li><li>账号组与账号池</li><li>模型映射与白名单</li><li>额度、负载、健康状态</li></ul></div>
+        <div class="feature"><h3>治理与安全</h3><ul><li>API Key 分发</li><li>用户/账号并发控制</li><li>请求与 Token 速率限制</li><li>CORS、CSP、URL allowlist</li></ul></div>
+        <div class="feature"><h3>计费与支付</h3><ul><li>Token 级统计</li><li>费率倍率</li><li>余额流水</li><li>EasyPay / Alipay / WeChat Pay / Stripe</li></ul></div>
+        <div class="feature"><h3>管理后台</h3><ul><li>用户管理</li><li>账号管理</li><li>API Key 管理</li><li>用量与监控 Dashboard</li></ul></div>
+        <div class="feature"><h3>部署运维</h3><ul><li>一键安装脚本</li><li>Docker Compose</li><li>源码构建</li><li>systemd、日志、升级与迁移</li></ul></div>
+      </div>
+    </section>
+
+    <section class="panel risk">
+      <h2>4. 风险提示</h2>
+      <p class="source">项目 README 提醒：使用该项目可能违反 Anthropic 等上游供应商服务条款，且相关账号封禁、服务中断、数据丢失等风险由用户自行承担。生产使用前应重点审查 ToS、账号风控、安全配置、支付回调校验、凭据加密、备份和计费准确性。</p>
+    </section>
+
+    <section class="panel">
+      <h2>资料来源</h2>
+      <p class="source">主要依据 GitHub 官方仓库页面、README、目录结构和开发指南整理：<a href="https://github.com/Wei-Shaw/sub2api">https://github.com/Wei-Shaw/sub2api</a>。本页面是中文理解型可视化，不包含该项目源码。</p>
+    </section>
+  </main>
+</body>
+</html>
