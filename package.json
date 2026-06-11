@@ -1,0 +1,19 @@
+{
+  "name": "trendwatch-hot-search-monitor",
+  "version": "1.0.0",
+  "description": "实时监控全网热搜的轻量级看板，聚合多平台热榜并通过 SSE 推送更新。",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "keywords": ["hot-search", "trending", "monitor", "sse", "热搜"],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
