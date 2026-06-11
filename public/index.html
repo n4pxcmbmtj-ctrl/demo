@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrendWatch 全网热搜实时监控</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar">
+        <strong>TrendWatch</strong>
+        <span id="connection" class="pill">连接中</span>
+      </nav>
+      <section class="hero-copy">
+        <p class="eyebrow">Realtime Hot Search Monitor</p>
+        <h1>全网热搜，实时盯盘。</h1>
+        <p>聚合微博、百度、知乎、B站、抖音、Hacker News 等热榜，自动轮询并通过 SSE 实时推送到页面。</p>
+        <div class="hero-actions">
+          <button id="refreshBtn">立即刷新</button>
+          <button id="notifyBtn" class="ghost">开启桌面提醒</button>
+        </div>
+      </section>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls" aria-label="筛选条件">
+        <label>
+          搜索关键词
+          <input id="searchInput" type="search" placeholder="输入热点标题、平台或摘要" />
+        </label>
+        <label>
+          监控关键词（逗号分隔）
+          <input id="watchInput" type="text" placeholder="例如：AI, 财报, 台风" />
+        </label>
+        <div>
+          <span class="label">平台</span>
+          <div id="sourceFilters" class="chip-list"></div>
+        </div>
+        <div class="stats">
+          <article><strong id="totalCount">0</strong><span>热点</span></article>
+          <article><strong id="sourceCount">0</strong><span>平台</span></article>
+          <article><strong id="lastUpdated">--</strong><span>更新时间</span></article>
+        </div>
+      </section>
+
+      <section class="content">
+        <div id="errorBanner" class="banner" hidden></div>
+        <section class="panel spotlight">
+          <div>
+            <p class="eyebrow">Top Trend</p>
+            <h2 id="topTitle">等待数据中…</h2>
+            <p id="topMeta">首次加载后会展示全网热度最高的热点。</p>
+          </div>
+          <a id="topLink" href="#" target="_blank" rel="noreferrer">查看来源</a>
+        </section>
+        <section id="trendList" class="trend-list" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <template id="trendCardTemplate">
+      <article class="trend-card">
+        <div class="rank"></div>
+        <div class="trend-main">
+          <div class="trend-meta">
+            <span class="source"></span>
+            <span class="category"></span>
+            <span class="heat"></span>
+          </div>
+          <h3><a target="_blank" rel="noreferrer"></a></h3>
+          <p class="summary"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
